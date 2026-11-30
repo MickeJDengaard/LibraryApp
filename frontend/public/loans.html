@@ -62,13 +62,14 @@
       for (const loan of loans) {
         const row = el('tr');
         row.id = 'loan-' + loan.id;
-        row.appendChild(el('td', loan.title));
-        row.appendChild(el('td', loan.borrowedOn));
-        row.appendChild(el('td', loan.dueOn));
-        row.appendChild(el('td', loan.renewCount + ' / 2'));
-        row.appendChild(el('td', loan.returnedOn || '-'));
-        row.appendChild(el('td', loan.feeSoFar));
+        row.appendChild(cell('title-' + loan.id, loan.title));
+        row.appendChild(cell('borrowed-' + loan.id, loan.borrowedOn));
+        row.appendChild(cell('due-' + loan.id, loan.dueOn));
+        row.appendChild(cell('renewed-' + loan.id, loan.renewCount + ' / 2'));
+        row.appendChild(cell('returned-' + loan.id, loan.returnedOn || '-'));
+        row.appendChild(cell('fee-' + loan.id, loan.feeSoFar));
         const actions = el('td');
+        actions.id = 'actions-' + loan.id;
         actions.className = 'actions';
         if (loan.active) {
           actions.appendChild(button('Renew', 'renew-' + loan.id, () => loanAction(loan, 'renew')));
@@ -77,6 +78,12 @@
         row.appendChild(actions);
         body.appendChild(row);
       }
+    }
+
+    function cell(id, text) {
+      const td = el('td', text);
+      td.id = id;
+      return td;
     }
 
     function showReservations(reservations) {

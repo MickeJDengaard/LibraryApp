@@ -1,0 +1,23 @@
+{
+  "name": "libraryapp",
+  "version": "1.0.0",
+  "description": "[![Tests](https://github.com/MickeJDengaard/LibraryApp/actions/workflows/tests.yml/badge.svg)](https://github.com/MickeJDengaard/LibraryApp/actions/workflows/tests.yml) [![SonarCloud](https://github.com/MickeJDengaard/LibraryApp/actions/workflows/sonar.yml/badge.svg)](https://github.com/MickeJDengaard/LibraryApp/actions/workflows/sonar.yml) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=MickeJDengaard_LibraryApp&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MickeJDengaard_LibraryApp) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=MickeJDengaard_LibraryApp&metric=coverage)](https://sonarcloud.io/summary/new_code?id=MickeJDengaard_LibraryApp) ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MickeJDengaard/LibraryApp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MickeJDengaard/LibraryApp/issues"
+  },
+  "homepage": "https://github.com/MickeJDengaard/LibraryApp#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}

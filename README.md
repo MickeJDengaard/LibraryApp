@@ -74,3 +74,5 @@ docker compose up -d --build
 | POST | `/api/reservations` | Reserve a book |
 | DELETE | `/api/reservations/{id}` | Cancel a reservation |
 
+
+
