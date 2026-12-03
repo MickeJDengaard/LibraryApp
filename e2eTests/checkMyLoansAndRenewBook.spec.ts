@@ -15,6 +15,18 @@ const books = {
         year: '2003',
         workId: 'OL3372614W',
     },
+    webkit: {
+        title: 'JavaScript for dummies',
+        authors: 'Emily A. Vander Veer',
+        year: '1996',
+        workId: 'OL2765872W',
+    },
+    msedge: {
+        title: 'C++ for dummies',
+        authors: 'Stephen Randy Davis',
+        year: '1994',
+        workId: 'OL1931665W',
+    },
 };
 
 test('SearchAndBorrowBook', async ({ page }, testInfo) => {

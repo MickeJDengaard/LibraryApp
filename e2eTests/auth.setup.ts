@@ -1,7 +1,7 @@
 import { test as setup, expect } from '@playwright/test';
 
 // Each browser gets its own users, so the browsers never touch each other's data.
-const browsers = ['chromium', 'firefox'];
+const browsers = ['chromium', 'firefox', 'webkit', 'msedge'];
 const roles = ['lender', 'reserver'];
 const password = 'playwrighttest';
 

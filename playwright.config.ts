@@ -39,5 +39,24 @@ export default defineConfig({
       },
       dependencies: ['setup'],
     },
+
+    {
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: 'playwright/.auth/webkit-lender.json',
+      },
+      dependencies: ['setup'],
+    },
+
+    {
+      name: 'msedge',
+      use: {
+        ...devices['Desktop Edge'],
+        channel: 'msedge', // the real Microsoft Edge, install with: npx playwright install msedge
+        storageState: 'playwright/.auth/msedge-lender.json',
+      },
+      dependencies: ['setup'],
+    },
   ],
 });
