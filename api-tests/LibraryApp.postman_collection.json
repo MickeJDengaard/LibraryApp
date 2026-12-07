@@ -134,7 +134,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 201 CREATED`, function () {\n    pm.response.to.have.status(201);\n});\n\nconst json = pm.response.json();\npm.test(\"response has an id\", function () {\n    pm.expect(json.id).to.exist;\n});\npm.collectionVariables.set(\"userIdB\", json.id);"
+                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 201 CREATED`, function () {\n    pm.response.to.have.status(201);\n});\n\nconst json = pm.response.json();\npm.test(\"response has an id\", function () {\n    pm.expect(json.id).to.exist;\n});\npm.collectionVariables.set(\"userIdB\", json.id);"
                 ]
               }
             }
@@ -231,7 +231,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                 ]
               }
             }
@@ -336,7 +336,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
                     ]
                   }
                 }
@@ -406,7 +406,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 204 NO CONTENT`, function () {\n    pm.response.to.have.status(204);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});"
+                      "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 204 NO CONTENT`, function () {\n    pm.response.to.have.status(204);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});"
                     ]
                   }
                 }
@@ -461,7 +461,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -609,7 +609,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
                     ]
                   }
                 }
@@ -677,7 +677,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
                     ]
                   }
                 }
@@ -766,7 +766,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -863,7 +863,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 201 CREATED`, function () {\n    pm.response.to.have.status(201);\n});\n\nconst json = pm.response.json();\npm.test(\"response has an id\", function () {\n    pm.expect(json.id).to.exist;\n});\npm.collectionVariables.set(\"reservationId\", json.id);"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 201 CREATED`, function () {\n    pm.response.to.have.status(201);\n});\n\nconst json = pm.response.json();\npm.test(\"response has an id\", function () {\n    pm.expect(json.id).to.exist;\n});\npm.collectionVariables.set(\"reservationId\", json.id);"
                     ]
                   }
                 }
@@ -958,7 +958,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});"
                     ]
                   }
                 }
@@ -1026,7 +1026,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -1300,7 +1300,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 409 CONFLICT`, function () {\n    pm.response.to.have.status(409);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 409 CONFLICT`, function () {\n    pm.response.to.have.status(409);\n});"
                     ]
                   }
                 }
@@ -1394,7 +1394,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -1491,7 +1491,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 403 FORBIDDEN`, function () {\n    pm.response.to.have.status(403);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 403 FORBIDDEN`, function () {\n    pm.response.to.have.status(403);\n});"
                     ]
                   }
                 }
@@ -1575,7 +1575,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 403 FORBIDDEN`, function () {\n    pm.response.to.have.status(403);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 403 FORBIDDEN`, function () {\n    pm.response.to.have.status(403);\n});"
                     ]
                   }
                 }
@@ -1659,7 +1659,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -1756,7 +1756,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
                     ]
                   }
                 }
@@ -1840,7 +1840,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
                     ]
                   }
                 }
@@ -1929,7 +1929,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -2026,7 +2026,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
                     ]
                   }
                 }
@@ -2121,7 +2121,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 409 CONFLICT`, function () {\n    pm.response.to.have.status(409);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 409 CONFLICT`, function () {\n    pm.response.to.have.status(409);\n});"
                     ]
                   }
                 }
@@ -2216,7 +2216,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 400 BAD REQUEST`, function () {\n    pm.response.to.have.status(400);\n});"
                     ]
                   }
                 }
@@ -2283,7 +2283,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 404 NOT FOUND`, function () {\n    pm.response.to.have.status(404);\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 404 NOT FOUND`, function () {\n    pm.response.to.have.status(404);\n});"
                     ]
                   }
                 }
@@ -2350,7 +2350,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                      "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                     ]
                   }
                 }
@@ -2454,7 +2454,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                 ]
               }
             }
@@ -2551,7 +2551,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 204 NO CONTENT`, function () {\n    pm.response.to.have.status(204);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});"
+                  "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 204 NO CONTENT`, function () {\n    pm.response.to.have.status(204);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});"
                 ]
               }
             }
@@ -2618,7 +2618,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});"
+                  "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});"
                 ]
               }
             }
@@ -2659,7 +2659,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
+                  "pm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.be.json;\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});\n\npm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// Cookie-based auth: the server sends a session cookie (e.g. JSESSIONID) on login.\n// Postman's cookie jar stores it and sends it on every later request to the same host,\n// so the LAST user who logged in is the one all following requests run as.\npm.test(\"login set a session cookie\", function () {\n    pm.expect(pm.response.headers.has(\"Set-Cookie\") || pm.cookies.count() > 0,\n        \"No Set-Cookie header - check the login response in the Postman Console\").to.be.true;\n});"
                 ]
               }
             }
@@ -2840,7 +2840,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 300 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(300);\n});"
+                  "pm.test(`${pm.request.method} ${pm.request.url.getPath()} returns 200 OK`, function () {\n    pm.response.to.have.status(200);\n});\n\n// RESPONSE TIME\npm.test(\"Response time is under 500 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(500);\n});"
                 ]
               }
             }

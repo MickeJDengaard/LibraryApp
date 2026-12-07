@@ -75,9 +75,7 @@ jobs:
         with:
           node-version: lts/*
 
-      # Exported Postman collection, run with Newman (no Postman account needed).
-      # No -e file: the exported environment has empty usernameA/usernameB, which would
-      # override the usernames the collection generates. The values it needs are set here.
+      # Exported Postman collection, run with Newman.
       - name: Run API tests
         run: |
           npx --yes newman run api-tests/LibraryApp.postman_collection.json \
