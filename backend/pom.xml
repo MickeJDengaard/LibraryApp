@@ -20,7 +20,8 @@
     <properties>
         <java.version>21</java.version>
         <mockito.version>5.14.2</mockito.version>
-        <testcontainers.version>1.20.6</testcontainers.version>
+        <!-- 1.21.4+ is needed for the Docker Engine on GitHub's runners (1.20.x fails with "client version 1.32 is too old") -->
+        <testcontainers.version>1.21.4</testcontainers.version>
         <sonar.organization>mickejdengaard</sonar.organization>
         <sonar.projectKey>MickeJDengaard_LibraryApp</sonar.projectKey>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
@@ -60,7 +61,6 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>RELEASE</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -95,26 +95,50 @@
             <artifactId>spring-boot-testcontainers</artifactId>
             <scope>test</scope>
         </dependency>
-<dependency>
-  <groupId>org.jacoco</groupId>
-  <artifactId>jacoco-maven-plugin</artifactId>
-  <version>0.8.16</version>
-</dependency>
-<!-- https://mvnrepository.com/artifact/org.sonarsource.scanner.maven/sonar-maven-plugin -->
-<dependency>
-    <groupId>org.sonarsource.scanner.maven</groupId>
-    <artifactId>sonar-maven-plugin</artifactId>
-    <version>5.9.0.7382</version>
-</dependency>
     </dependencies>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Run in CI with: mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -->
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>5.9.0.7382</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
-              <!-- JaCoCo plugin-->
+
+            <!-- Unit tests: "mvn test" runs everything except the IntegrationTests package (no Docker needed) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>IntegrationTests/**</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <!-- Integration tests: "mvn verify" also runs the IntegrationTests package (Testcontainers, needs Docker) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <includes>
+                        <include>IntegrationTests/**/*Test.java</include>
+                        <include>IntegrationTests/**/*Tests.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+
+            <!-- JaCoCo: coverage for unit + integration tests, report in target/site/jacoco (read by SonarCloud) -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -127,7 +151,7 @@
                     </execution>
                     <execution>
                         <id>report</id>
-                        <phase>prepare-package</phase>
+                        <phase>verify</phase>
                         <goals>
                             <goal>report</goal>
                         </goals>
