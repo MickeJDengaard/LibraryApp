@@ -1,6 +1,7 @@
 package unitTests;
 
 import dk.kea.library.exception.*;
+import dk.kea.library.model.User;
 import dk.kea.library.repository.UserRepository;
 import dk.kea.library.service.UserService;
 import jakarta.validation.constraints.AssertTrue;
@@ -16,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -163,13 +165,32 @@ class UserServiceTest {
     }
 
     @Test
+    void getUserFoundTest() {
+        UserService userService = new UserService(userRepository, null, null);
+        User user = new User("validusername", "validpassword", null);
+
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+
+        assertEquals(user, userService.getUser(1L));
+    }
+
+    @Test
     void deleteUserRuntimeExceptionTest() {
         UserService userService = new UserService(userRepository, null, null);
 
         when(userRepository.existsById(1L)).thenReturn(false);
 
         assertThrows(RuntimeException.class, () -> userService.deleteUser(1L));
+    }
 
+    @Test
+    void deleteUserById() {
+        UserService userService = new UserService(userRepository, null, null);
+        when(userRepository.existsById(1L)).thenReturn(true);
+
+        userService.deleteUser(1L);
+
+        verify(userRepository).deleteById(1L);
 
     }
 
