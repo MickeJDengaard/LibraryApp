@@ -1,17 +1,28 @@
 package unitTests;
 
+import dk.kea.library.exception.*;
+import dk.kea.library.repository.UserRepository;
 import dk.kea.library.service.UserService;
 import jakarta.validation.constraints.AssertTrue;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
 class UserServiceTest {
+
+    @Mock
+    UserRepository userRepository;
 
     @BeforeEach
     void setUp() {
@@ -102,6 +113,64 @@ class UserServiceTest {
 
     }
 
+    // whitebox testing
 
+    @Test
+    void SignupInvalidUsernameExceptionTest() {
+        UserService userService = new UserService();
+
+        assertThrows(InvalidUsernameException.class, () -> userService.signup("ab", "password123"));
+    }
+
+    @Test
+    void SignupInvalidPasswordExceptionTest() {
+        UserService userService = new UserService();
+
+        assertThrows(InvalidPasswordException.class, () -> userService.signup("validusername", "pw"));
+    }
+
+    @Test
+    void SignupUsernameTakenExceptionTest() {
+        UserService userService = new UserService(userRepository, null, null);
+
+        when(userRepository.existsByUsernameIgnoreCase("validusername")).thenReturn(true);
+
+        assertThrows(UsernameTakenException.class, () -> userService.signup("validusername", "validpassword"));
+    }
+
+    @Test
+    void LoginWrongCredentialsExceptionIfNullUsernameTest() {
+        UserService userService = new UserService();
+
+        assertThrows(WrongCredentialsException.class, () -> userService.login(null, "validpassword"));
+    }
+
+    @Test
+    void LoginWrongCredentialsExceptionIfNullPasswordTest() {
+        UserService userService = new UserService();
+
+        assertThrows(WrongCredentialsException.class, () -> userService.login("validusername", null));
+    }
+
+    @Test
+    void getUserNotFoundExceptionTest() {
+        UserService userService = new UserService(userRepository, null, null);
+
+        when(userRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> userService.getUser(1L));
+
+    }
+
+    @Test
+    void deleteUserRuntimeExceptionTest() {
+        UserService userService = new UserService(userRepository, null, null);
+
+        when(userRepository.existsById(1L)).thenReturn(false);
+
+        assertThrows(RuntimeException.class, () -> userService.deleteUser(1L));
+
+
+    }
 
 }
