@@ -65,25 +65,25 @@ jobs:
       # The backend answers 401 on /api/auth/me when it is up (not logged in)
       - name: Wait for API
         run: |
-          timeout 120 sh -c 'until [ "$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8081/api/auth/me)" = "401" ]; do sleep 2; done' || {
+          timeout 120 sh -c 'until [ "$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/auth/me)" = "401" ]; do sleep 2; done' || {
             docker compose ps -a
             docker compose logs
             exit 1
           }
 
-      - name: Install Postman CLI
-        run: curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
 
-      - name: Login to Postman CLI
-        env:
-          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
-        run: postman login --with-api-key "$POSTMAN_API_KEY"
-
+      # Exported Postman collection, run with Newman (no Postman account needed).
+      # No -e file: the exported environment has empty usernameA/usernameB, which would
+      # override the usernames the collection generates. The values it needs are set here.
       - name: Run API tests
         run: |
-          postman collection run "58427717-df35cbaf-96be-4dd4-9185-62e756b846b4" \
-            -e "58427717-aed7b47b-0131-4d4d-b34a-fecd735fe093" \
-            --env-var "BASE_URL=http://localhost:8080"
+          npx --yes newman run api-tests/LibraryApp.postman_collection.json \
+            --env-var "baseUrl=http://localhost:8080" \
+            --env-var "passwordA=Password123" \
+            --env-var "passwordB=Password123"
 
       - name: Show logs on failure
         if: failure()
