@@ -218,10 +218,4 @@ class LoanServiceTest {
         // Act + Assert
         assertEquals(ReservationStatus.FULFILLED, reservation.getStatus());
     }
-
-
-
-
-
-
 }

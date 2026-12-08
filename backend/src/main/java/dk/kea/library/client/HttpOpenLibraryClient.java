@@ -26,7 +26,7 @@ public class HttpOpenLibraryClient implements OpenLibraryClient {
     private final RestClient restClient;
 
     public HttpOpenLibraryClient(RestClient.Builder builder,
-                                 @Value("${openlibrary.base-url}") String baseUrl) {
+            @Value("${openlibrary.base-url}") String baseUrl) {
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
         requestFactory.setConnectTimeout(TIMEOUT_MILLIS);
         requestFactory.setReadTimeout(TIMEOUT_MILLIS);
@@ -88,17 +88,17 @@ public class HttpOpenLibraryClient implements OpenLibraryClient {
     // The parts of Open Library's JSON that we use
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record SearchResponse(List<SearchDoc> docs) {
+    public record SearchResponse(List<SearchDoc> docs) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record SearchDoc(String key,
-                     String title,
-                     @JsonProperty("author_name") List<String> authorNames,
-                     @JsonProperty("first_publish_year") Integer firstPublishYear) {
+    public record SearchDoc(String key,
+            String title,
+            @JsonProperty("author_name") List<String> authorNames,
+            @JsonProperty("first_publish_year") Integer firstPublishYear) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record WorkResponse(String title) {
+    public record WorkResponse(String title) {
     }
 }
