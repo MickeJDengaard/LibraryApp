@@ -1,0 +1,9 @@
+{
+  "request": { "method": "GET", "urlPathPattern": "/works/.*\\.json" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "title": "Mock book" },
+    "delayDistribution": { "type": "uniform", "lower": 100, "upper": 300 }
+  }
+}

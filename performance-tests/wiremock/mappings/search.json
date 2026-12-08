@@ -1,0 +1,16 @@
+{
+  "request": { "method": "GET", "urlPath": "/search.json" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "docs": [
+        { "key": "/works/OL27448W", "title": "The Lord of the Rings",
+          "author_name": ["J.R.R. Tolkien"], "first_publish_year": 1954 },
+        { "key": "/works/OL262758W", "title": "The Hobbit",
+          "author_name": ["J.R.R. Tolkien"], "first_publish_year": 1937 }
+      ]
+    },
+    "delayDistribution": { "type": "uniform", "lower": 200, "upper": 600 }
+  }
+}
