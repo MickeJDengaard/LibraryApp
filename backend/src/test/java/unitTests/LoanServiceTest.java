@@ -218,4 +218,129 @@ class LoanServiceTest {
         // Act + Assert
         assertEquals(ReservationStatus.FULFILLED, reservation.getStatus());
     }
+
+    private static final LocalDate TODAY = LocalDate.of(2025, 11, 17);
+
+    private LoanService serviceWithFixedClock() {
+        Clock fixedClock = Clock.fixed(Instant.parse("2025-11-17T10:15:30.00Z"), ZoneId.of("UTC"));
+        return new LoanService(loanRepository, reservations, userRepository, openLibraryClient, feeCalculator, fixedClock);
+    }
+
+    private Loan activeLoanOwnedBy(long userId, LocalDate dueOn) {
+        User owner = new User("owner", "password", LocalDateTime.now());
+        owner.setId(userId);
+        Loan activeLoan = new Loan(owner, "OL1W", "Some title", dueOn.minusDays(14), dueOn);
+        activeLoan.setId(10L);
+        return activeLoan;
+    }
+
+    @Test
+    void renewThrowsNotFoundWhenLoanDoesNotExistTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> serviceWithFixedClock().renew(10L, 1L));
+    }
+
+    @Test
+    void renewThrowsNotYourLoanTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(activeLoanOwnedBy(2L, TODAY)));
+
+        assertThrows(NotYourLoanException.class, () -> serviceWithFixedClock().renew(10L, 1L));
+    }
+
+    @Test
+    void renewThrowsAlreadyReturnedTest() {
+        Loan returnedLoan = activeLoanOwnedBy(1L, TODAY);
+        returnedLoan.setReturnedOn(TODAY);
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(returnedLoan));
+
+        assertThrows(AlreadyReturnedException.class, () -> serviceWithFixedClock().renew(10L, 1L));
+    }
+
+    @Test
+    void renewThrowsLoanOverdueOneDayAfterDueDateTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(activeLoanOwnedBy(1L, TODAY.minusDays(1))));
+
+        assertThrows(LoanOverdueException.class, () -> serviceWithFixedClock().renew(10L, 1L));
+    }
+
+    @Test
+    void renewThrowsMaxRenewalsTest() {
+        Loan loanRenewedTwice = activeLoanOwnedBy(1L, TODAY);
+        loanRenewedTwice.setRenewCount(2);
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(loanRenewedTwice));
+
+        assertThrows(MaxRenewalsException.class, () -> serviceWithFixedClock().renew(10L, 1L));
+    }
+
+    @Test
+    void renewThrowsBookReservedTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(activeLoanOwnedBy(1L, TODAY)));
+        when(reservations.existsByWorkIdAndStatus("OL1W", ReservationStatus.ACTIVE)).thenReturn(true);
+
+        assertThrows(BookReservedException.class, () -> serviceWithFixedClock().renew(10L, 1L));
+    }
+
+    @Test
+    void renewOnDueDateExtendsDueDateBy14DaysTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(activeLoanOwnedBy(1L, TODAY)));
+        when(reservations.existsByWorkIdAndStatus("OL1W", ReservationStatus.ACTIVE)).thenReturn(false);
+        when(loanRepository.save(any(Loan.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Loan result = serviceWithFixedClock().renew(10L, 1L);
+
+        assertEquals(TODAY.plusDays(14), result.getDueOn());
+        assertEquals(1, result.getRenewCount());
+    }
+
+    @Test
+    void renewSecondTimeIsAllowedTest() {
+        Loan loanRenewedOnce = activeLoanOwnedBy(1L, TODAY.plusDays(5));
+        loanRenewedOnce.setRenewCount(1);
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(loanRenewedOnce));
+        when(reservations.existsByWorkIdAndStatus("OL1W", ReservationStatus.ACTIVE)).thenReturn(false);
+        when(loanRepository.save(any(Loan.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Loan result = serviceWithFixedClock().renew(10L, 1L);
+
+        assertEquals(TODAY.plusDays(5 + 14), result.getDueOn());
+        assertEquals(2, result.getRenewCount());
+    }
+
+    @Test
+    void returnLoanThrowsNotFoundWhenLoanDoesNotExistTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> serviceWithFixedClock().returnLoan(10L, 1L));
+    }
+
+    @Test
+    void returnLoanThrowsNotYourLoanTest() {
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(activeLoanOwnedBy(2L, TODAY)));
+
+        assertThrows(NotYourLoanException.class, () -> serviceWithFixedClock().returnLoan(10L, 1L));
+    }
+
+    @Test
+    void returnLoanThrowsAlreadyReturnedTest() {
+        Loan returnedLoan = activeLoanOwnedBy(1L, TODAY);
+        returnedLoan.setReturnedOn(TODAY.minusDays(2));
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(returnedLoan));
+
+        assertThrows(AlreadyReturnedException.class, () -> serviceWithFixedClock().returnLoan(10L, 1L));
+    }
+
+    @Test
+    void returnLoanStoresReturnDateAndFinalFeeTest() {
+        LocalDate dueOn = TODAY.minusDays(10);
+        when(loanRepository.findById(10L)).thenReturn(Optional.of(activeLoanOwnedBy(1L, dueOn)));
+        when(feeCalculator.feeFor(dueOn, TODAY)).thenReturn(35);
+        when(loanRepository.save(any(Loan.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Loan result = serviceWithFixedClock().returnLoan(10L, 1L);
+
+        assertEquals(TODAY, result.getReturnedOn());
+        assertEquals(35, result.getFeeKr());
+        verify(loanRepository).save(result);
+    }
 }
