@@ -29,6 +29,35 @@ const books = {
     },
 };
 
+// A second book per browser, used for the cancel-reservation and max-renewals flows.
+const secondBooks = {
+    chromium: { title: 'Perl for dummies', workId: 'OL2040341W' },
+    firefox: { title: 'PHP 5 for dummies', workId: 'OL5894499W' },
+    webkit: { title: 'HTML for dummies', workId: 'OL121081W' },
+    msedge: { title: 'Ruby on Rails For Dummies', workId: 'OL3372613W' },
+};
+
+async function searchFor(page, title: string) {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Search', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Title or author (3-100' }).fill(title);
+    await page.getByRole('button', { name: 'Search' }).click();
+}
+
+async function openAsReserver(browser, testInfo) {
+    const context = await browser.newContext({
+        baseURL: 'http://localhost:8080',
+        storageState: `playwright/.auth/${testInfo.project.name}-reserver.json`,
+    });
+    return { context, page: await context.newPage() };
+}
+
+function addDays(isoDate: string, days: number): string {
+    const date = new Date(isoDate + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0, 10);
+}
+
 test('SearchAndBorrowBook', async ({ page }, testInfo) => {
     const book = books[testInfo.project.name];
 
@@ -123,7 +152,7 @@ test('ReserveBookOnLoanByOtherUser', async ({ browser }, testInfo) => {
     await reserverContext.close();
 });
 
-// Negative: BR-07 says a reserved book cannot be renewed. The lender should see the error.
+//  A reserved book cannot be renewed. The lender should see the error.
 test('RenewReservedBookShowsError', async ({ page }, testInfo) => {
     const book = books[testInfo.project.name];
 
@@ -136,7 +165,7 @@ test('RenewReservedBookShowsError', async ({ page }, testInfo) => {
     await expect(page.locator('#message')).toHaveClass(/error/);
 });
 
-// BR-09: the borrower returns the book and the final fee is stored.
+// The borrower returns the book and the final fee is stored.
 test('ReturnBook', async ({ page }, testInfo) => {
     const book = books[testInfo.project.name];
 
@@ -151,4 +180,100 @@ test('ReturnBook', async ({ page }, testInfo) => {
     // A returned loan can no longer be renewed or returned
     await expect(row.locator('[id^="renew-"]')).toHaveCount(0);
     await expect(row.locator('[id^="return-"]')).toHaveCount(0);
+});
+
+// The book is returned but reserved. Only the reserver can borrow it now,
+// and borrowing it fulfils the reservation.
+test('ReserverBorrowsBookAfterReturn', async ({ page, browser }, testInfo) => {
+    const book = books[testInfo.project.name];
+
+    // The lender sees the book as available but reserved, and gets the right message when trying to borrow it
+    await searchFor(page, book.title);
+    const lenderRow = page.locator(`#book-${book.workId}`);
+    await expect(lenderRow.getByText('Available')).toBeVisible();
+    await expect(lenderRow.getByText('Reserved')).toBeVisible();
+    await lenderRow.locator(`#borrow-${book.workId}`).click();
+    await expect(page.locator('#message')).toHaveText('The book has an active reservation by another user');
+
+    // The reserver borrows it
+    const reserver = await openAsReserver(browser, testInfo);
+    await searchFor(reserver.page, book.title);
+    const row = reserver.page.locator(`#book-${book.workId}`);
+    await row.locator(`#borrow-${book.workId}`).click();
+    await expect(reserver.page.getByText(`You borrowed "${book.title}"`)).toBeVisible();
+    await expect(row.getByText('On loan')).toBeVisible();
+    await expect(row.getByText('Reserved')).toHaveCount(0);
+
+    // The loan is under "My loans" and the reservation is gone (fulfilled)
+    await reserver.page.getByRole('link', { name: 'My loans' }).click();
+    const loan = reserver.page.locator('[id^="loan-"]').filter({ hasText: book.title });
+    await expect(loan.locator('[id^="renewed-"]')).toHaveText('0 / 2');
+    await expect(loan.locator('[id^="returned-"]')).toHaveText('-');
+    await expect(reserver.page.locator('#reservations-body tr').filter({ hasText: book.workId })).toHaveCount(0);
+
+    await reserver.context.close();
+});
+
+// The reserver reserves a book the lender has on loan, then cancels the reservation.
+test('ReserveAndCancelReservation', async ({ page, browser }, testInfo) => {
+    const book = secondBooks[testInfo.project.name];
+
+    // The lender borrows the second book
+    await searchFor(page, book.title);
+    await page.locator(`#borrow-${book.workId}`).click();
+    await expect(page.getByText(`You borrowed "${book.title}"`)).toBeVisible();
+
+    // The reserver reserves it
+    const reserver = await openAsReserver(browser, testInfo);
+    await searchFor(reserver.page, book.title);
+    const row = reserver.page.locator(`#book-${book.workId}`);
+    await row.locator(`#reserve-${book.workId}`).click();
+    await expect(reserver.page.getByText(`You reserved "${book.title}"`)).toBeVisible();
+    await expect(row.getByText('Reserved')).toBeVisible();
+
+    // and cancels it under "My loans"
+    await reserver.page.getByRole('link', { name: 'My loans' }).click();
+    const reservation = reserver.page.locator('#reservations-body tr').filter({ hasText: book.workId });
+    await reservation.locator('[id^="cancel-"]').click();
+    await expect(reserver.page.locator('#message')).toHaveText('Reservation cancelled.');
+    await expect(reservation).toHaveCount(0);
+    await expect(reserver.page.locator('#no-reservations')).toBeVisible();
+
+    // The book is still on loan, but no longer reserved
+    await searchFor(reserver.page, book.title);
+    await expect(row.getByText('On loan')).toBeVisible();
+    await expect(row.getByText('Reserved')).toHaveCount(0);
+
+    await reserver.context.close();
+});
+
+// A loan can be renewed 2 times, 14 days each time. The reservation was cancelled above,
+// so renewing is allowed again.
+test('RenewBookUntilMaxRenewals', async ({ page }, testInfo) => {
+    const book = secondBooks[testInfo.project.name];
+
+    await page.goto('/');
+    await page.getByRole('link', { name: 'My loans' }).click();
+    const row = page.locator('[id^="loan-"]').filter({ hasText: book.title });
+    const due = row.locator('[id^="due-"]');
+    await expect(row.locator('[id^="renewed-"]')).toHaveText('0 / 2');
+    const firstDue = await due.innerText();
+
+    // First renewal
+    await row.locator('[id^="renew-"]').click();
+    await expect(page.locator('#message')).toHaveText(`Renewed "${book.title}". New due date ${addDays(firstDue, 14)}.`);
+    await expect(row.locator('[id^="renewed-"]')).toHaveText('1 / 2');
+    await expect(due).toHaveText(addDays(firstDue, 14));
+
+    // Second renewal
+    await row.locator('[id^="renew-"]').click();
+    await expect(page.locator('#message')).toHaveText(`Renewed "${book.title}". New due date ${addDays(firstDue, 28)}.`);
+    await expect(row.locator('[id^="renewed-"]')).toHaveText('2 / 2');
+    await expect(due).toHaveText(addDays(firstDue, 28));
+
+    // A third renewal shows the right message and changes nothing
+    await row.locator('[id^="renew-"]').click();
+    await expect(page.locator('#message')).toHaveText('The loan has already been renewed 2 times');
+    await expect(row.locator('[id^="renewed-"]')).toHaveText('2 / 2');
+    await expect(due).toHaveText(addDays(firstDue, 28));
 });
