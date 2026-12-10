@@ -1,3 +1,5 @@
+# docker compose -f docker-compose.yml -f performance-tests/docker-compose.perf.yml up --build
+
 services:
   wiremock:
     image: wiremock/wiremock:3.9.1
