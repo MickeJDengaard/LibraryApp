@@ -16,7 +16,10 @@ import dk.kea.library.service.LoanService;
 import net.bytebuddy.asm.Advice;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,6 +33,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest(classes= LibraryApplication.class)
 @Import(Postgresconfig.class)
 class LoanServiceIntegrationTests {
@@ -55,7 +59,8 @@ class LoanServiceIntegrationTests {
     }
 
     @Test
-    void borrow() {
+    @Order(1)
+    void borrow_one_book_creates_active_loan_test() {
         // Act
         Loan result = loanService.borrow(1L, "OL3372608W");
         Loan active = loans.findByWorkIdAndReturnedOnIsNull("OL3372608W").orElseThrow();
@@ -69,7 +74,8 @@ class LoanServiceIntegrationTests {
     }
 
     @Test
-    void renew() {
+    @Order(2)
+    void renew_loan_extends_due_date_by_14_days_test() {
         // Arrange
         LocalDate oldDue = loans.findById(1L).orElseThrow().getDueOn();
         int oldCount = loans.findById(1L).orElseThrow().getRenewCount();
@@ -83,7 +89,8 @@ class LoanServiceIntegrationTests {
     }
 
     @Test
-    void returnLoan() {
+    @Order(3)
+    void return_loan_sets_returned_date_with_no_fee_test() {
         Loan result = loanService.returnLoan(1L, 1L);
 
         assertEquals(LocalDate.now(), result.getReturnedOn());
@@ -92,7 +99,8 @@ class LoanServiceIntegrationTests {
     }
 
     @Test
-    void myLoans() {
+    @Order(4)
+    void my_loans_returns_all_loans_for_user_test() {
         List<Loan> result = loanService.myLoans(1L);
 
         assertEquals(3, result.size());
