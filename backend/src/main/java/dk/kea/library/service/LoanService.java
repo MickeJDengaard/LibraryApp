@@ -66,40 +66,40 @@ public class LoanService {
         User user = users.findById(userId).orElseThrow(NotFoundException::new);
 
         if (loans.countByUserIdAndReturnedOnIsNull(userId) >= MAX_ACTIVE_LOANS) {
-            throw new LoanLimitReachedException(); // BR-03 → 409
+            throw new LoanLimitReachedException();
         }
         if (owedKr(userId) >= DEBT_LIMIT_KR) {
-            throw new DebtTooHighException(); // BR-06 → 402
+            throw new DebtTooHighException();
         }
         if (loans.existsByWorkIdAndReturnedOnIsNull(workId)) {
-            throw new BookNotAvailableException(); // BR-05 → 409
+            throw new BookNotAvailableException();
         }
         Optional<Reservation> reservation = reservations.findByWorkIdAndStatus(workId, ReservationStatus.ACTIVE);
         if (reservation.isPresent()) {
             if (!reservation.get().getUser().getId().equals(userId)) {
-                throw new BookReservedException(); // BR-05 → 409
+                throw new BookReservedException();
             }
-            reservation.get().setStatus(ReservationStatus.FULFILLED); // BR-05: own reservation is fulfilled
+            reservation.get().setStatus(ReservationStatus.FULFILLED);
             reservations.save(reservation.get());
         }
 
         OpenLibraryBook book = openLibrary.findWork(workId).orElseThrow(NotFoundException::new);
 
         LocalDate today = LocalDate.now(clock);
-        Loan loan = new Loan(user, workId, book.title(), today, today.plusDays(LOAN_DAYS)); // BR-04
+        Loan loan = new Loan(user, workId, book.title(), today, today.plusDays(LOAN_DAYS));
         return loans.save(loan);
     }
 
     @Transactional
     public Loan renew(long loanId, long userId) {
         Loan loan = loans.findById(loanId).orElseThrow(NotFoundException::new);
-        if (loan.getUser().getId() != userId)    throw new NotYourLoanException();      // BR-09 → 403
-        if (loan.getReturnedOn() != null)        throw new AlreadyReturnedException();  // → 409
+        if (loan.getUser().getId() != userId)    throw new NotYourLoanException();
+        if (loan.getReturnedOn() != null)        throw new AlreadyReturnedException();
         LocalDate today = LocalDate.now(clock);
-        if (today.isAfter(loan.getDueOn()))      throw new LoanOverdueException();      // BR-07 → 409
-        if (loan.getRenewCount() >= MAX_RENEWALS) throw new MaxRenewalsException();     // BR-07 → 409
+        if (today.isAfter(loan.getDueOn()))      throw new LoanOverdueException();
+        if (loan.getRenewCount() >= MAX_RENEWALS) throw new MaxRenewalsException();
         if (reservations.existsByWorkIdAndStatus(loan.getWorkId(), ReservationStatus.ACTIVE))
-                                                 throw new BookReservedException();     // BR-07 → 409
+                                                 throw new BookReservedException();
         loan.setDueOn(loan.getDueOn().plusDays(LOAN_DAYS));
         loan.setRenewCount(loan.getRenewCount() + 1);
         return loans.save(loan);
@@ -109,14 +109,14 @@ public class LoanService {
     public Loan returnLoan(long loanId, long userId) {
         Loan loan = loans.findById(loanId).orElseThrow(NotFoundException::new);
         if (loan.getUser().getId() != userId) {
-            throw new NotYourLoanException(); // BR-09 → 403
+            throw new NotYourLoanException();
         }
         if (loan.getReturnedOn() != null) {
-            throw new AlreadyReturnedException(); // → 409
+            throw new AlreadyReturnedException();
         }
         LocalDate today = LocalDate.now(clock);
         loan.setReturnedOn(today);
-        loan.setFeeKr(feeCalculator.feeFor(loan.getDueOn(), today)); // BR-09: store the final fee
+        loan.setFeeKr(feeCalculator.feeFor(loan.getDueOn(), today));
         return loans.save(loan);
     }
 
@@ -124,10 +124,6 @@ public class LoanService {
         return loans.findByUserIdOrderByBorrowedOnDesc(userId);
     }
 
-    /**
-     * BR-06: what the user owes = unpaid fees on returned loans
-     * + fees accrued so far on active loans (0 when not late).
-     */
     public int owedKr(long userId) {
         int owed = 0;
         for (Loan loan : loans.findByUserIdAndReturnedOnIsNotNullAndFeePaidFalse(userId)) {

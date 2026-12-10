@@ -43,13 +43,13 @@ public class UserService {
 
     public User signup(String username, String password) {
         if (!isValidUsername(username)) {
-            throw new InvalidUsernameException(); // BR-01
+            throw new InvalidUsernameException();
         }
         if (!isValidPassword(password)) {
-            throw new InvalidPasswordException(); // BR-02
+            throw new InvalidPasswordException();
         }
         if (users.existsByUsernameIgnoreCase(username)) {
-            throw new UsernameTakenException(); // BR-01 (unique, ignoring case)
+            throw new UsernameTakenException();
         }
         String hash = passwordEncoder.encode(password);
         User user = new User(username, hash, LocalDateTime.now(clock));
@@ -81,7 +81,6 @@ public class UserService {
         users.deleteById(userId);
     }
 
-    /** BR-01: 3-20 characters, only letters, digits and _ */
     public boolean isValidUsername(String username) {
         if (username == null) {
             return false;
@@ -93,7 +92,6 @@ public class UserService {
         return username.matches(USERNAME_PATTERN);
     }
 
-    /** BR-02: 8-64 characters */
     public boolean isValidPassword(String password) {
         if (password == null) {
             return false;

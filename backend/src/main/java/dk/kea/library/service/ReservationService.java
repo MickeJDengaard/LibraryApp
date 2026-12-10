@@ -45,13 +45,13 @@ public class ReservationService {
 
         Optional<Loan> activeLoan = loans.findByWorkIdAndReturnedOnIsNull(workId);
         if (activeLoan.isEmpty() || activeLoan.get().getUser().getId().equals(userId)) {
-            throw new BookNotOnLoanException(); // BR-10: someone else must have it on loan
+            throw new BookNotOnLoanException();
         }
         if (reservations.existsByWorkIdAndStatus(workId, ReservationStatus.ACTIVE)) {
-            throw new AlreadyReservedException(); // BR-10: max 1 active reservation per book
+            throw new AlreadyReservedException();
         }
         if (reservations.countByUserIdAndStatus(userId, ReservationStatus.ACTIVE) >= MAX_ACTIVE_RESERVATIONS) {
-            throw new ReservationLimitReachedException(); // BR-10: max 3 per user
+            throw new ReservationLimitReachedException();
         }
 
         Reservation reservation = new Reservation(user, workId, LocalDateTime.now(clock));

@@ -40,14 +40,14 @@ public class BookService {
 
     public List<BookResponse> search(String query) {
         if (!isValidQuery(query)) {
-            throw new InvalidSearchException(); // BR-11
+            throw new InvalidSearchException();
         }
         List<OpenLibraryBook> found = openLibrary.search(query, MAX_RESULTS);
 
         List<BookResponse> result = new ArrayList<>();
         for (OpenLibraryBook book : found) {
             if (result.size() == MAX_RESULTS) {
-                break; // BR-11: at most 20 results
+                break;
             }
             result.add(withFlags(book));
         }

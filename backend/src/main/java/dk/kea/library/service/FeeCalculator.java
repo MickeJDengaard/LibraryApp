@@ -6,7 +6,6 @@ import java.time.temporal.ChronoUnit;
 import org.springframework.stereotype.Component;
 
 /**
- * BR-08: late fee.
  * daysLate = date - due. 0 kr if daysLate <= 3, otherwise 5 kr per day after
  * the first 3, capped at 200 kr.
  */
