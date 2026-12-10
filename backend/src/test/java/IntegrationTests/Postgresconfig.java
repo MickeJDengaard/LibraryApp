@@ -16,9 +16,7 @@ class Postgresconfig {
                 .withDatabaseName("library")
                 .withCopyFileToContainer(
                         MountableFile.forHostPath("../db/schema.sql"),
-                        "/docker-entrypoint-initdb.d/01-schema.sql")
-                .withCopyFileToContainer(
-                        MountableFile.forHostPath("../db/seed.sql"),
-                        "/docker-entrypoint-initdb.d/02-seed.sql");
+                        "/docker-entrypoint-initdb.d/01-schema.sql");
+        // No seed.sql: every test creates the data it needs, so the tests do not depend on each other.
     }
 }
